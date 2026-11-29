@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is your UI agent-ready? A designer's checklist for AI agents · UI/UX Pass</title>
+<meta name="description" content="AI agents read your page through the accessibility tree, so most agent-ready fixes are design fixes. Ten UI problems that stop agents, how to fix each, and a 10-minute test.">
+<meta property="og:title" content="Is your UI agent-ready? A designer's checklist for AI agents · UI/UX Pass">
+<meta property="og:description" content="AI agents read your page through the accessibility tree, so most agent-ready fixes are design fixes. Ten UI problems that stop agents, how to fix each, and a 10-minute test.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/guides/agent-ready-ui-checklist.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/guides/agent-ready-ui-checklist.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/" aria-current="page">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Guide · Accessibility</p>
+<h1>Is your UI agent-ready? A designer's checklist for AI agents</h1>
+<p class="meta">7 min read · Updated 29 November 2026</p>
+<p>AI agents now open websites and try to finish tasks for people: compare prices, fill a form, check out. Google's Chrome team says agents use the accessibility tree as their main model of the page. So most of what makes a page "agent-ready" is not an SEO file. It is the same design work that makes a page usable with a screen reader.</p>
+
+<h2>Why this lands on designers</h2>
+<ul>
+<li><strong>Agents read names, not pixels.</strong> Lighthouse 13.3 (May 2026) added an experimental Agentic Browsing category. It reuses the accessibility audits that matter for machines, such as every interactive element having a name, and adds a check for layout shift.</li>
+<li><strong>Agents still fail often.</strong> In ClawBench (April 2026), the best model finished 23.5% of 153 tasks on live websites. In Decodo's test of 45 agents (August 2026), actions like filling forms and paying scored lowest of all ten areas.</li>
+<li><strong>Few sites are ready.</strong> In a scan of 115,468 popular websites on 2 November 2026, only 4.7% published a UCP manifest, the file that tells shopping agents what a store can do.</li>
+</ul>
+<p>When an agent gives up on your checkout, the person behind it buys somewhere else. Pages that are clear to agents win that sale.</p>
+
+<h2>Ten UI problems that stop agents</h2>
+<p>The first four rows map to accessibility checks that Lighthouse's agentic category reuses, and layout shift is checked there directly. The rest are our own reading of where agents get stuck. Each one is also an accessibility fix, so none of the work is wasted.</p>
+<div class="table-wrap"><table style="font-variant-numeric:tabular-nums">
+<thead><tr><th scope="col">Problem</th><th scope="col">What the agent sees</th><th scope="col">Fix</th></tr></thead>
+<tbody>
+<tr><td>Icon-only button (search, close, cart)</td><td>"button" with no name</td><td>Visible text, or <code>aria-label="Search"</code></td></tr>
+<tr><td>Field with a placeholder and no label</td><td>An unnamed text box</td><td>A real <code>&lt;label for&gt;</code> above the field</td></tr>
+<tr><td><code>&lt;div&gt;</code> styled as a button</td><td>Plain text it cannot click with confidence</td><td>Use <code>&lt;button&gt;</code> or <code>&lt;a href&gt;</code></td></tr>
+<tr><td>Custom dropdown without roles</td><td>A box it cannot open or choose from</td><td>Native <code>&lt;select&gt;</code>, or the ARIA combobox pattern in full</td></tr>
+<tr><td>Content that moves after load</td><td>The button it aimed at has moved; the click lands elsewhere</td><td>Reserve space for images, ads and banners (layout shift near 0)</td></tr>
+<tr><td>Cookie banner or pop-up over the main action</td><td>A blocked page</td><td>A named "Reject" or "Close" button; never cover the main action</td></tr>
+<tr><td>Price, stock or state shown only by colour or image</td><td>Nothing to read</td><td>Say it in text: "In stock", "Selected", "$29"</td></tr>
+<tr><td>Error not tied to its field</td><td>The form failed and it does not know why</td><td>Message next to the field, linked with <code>aria-describedby</code>, saying how to fix it</td></tr>
+<tr><td>Steps with no clear "where am I"</td><td>It repeats or skips a step</td><td>A heading per step and <code>aria-current="step"</code></td></tr>
+<tr><td>Prices and buy button drawn only by JavaScript</td><td>An empty page, for agents that do not wait for scripts</td><td>Put the product, price and buy link in the HTML the server sends</td></tr>
+</tbody></table></div>
+
+<h2>A 10-minute test for any page</h2>
+<ol>
+<li><strong>Run Lighthouse.</strong> Open PageSpeed Insights or Chrome DevTools (Chrome 150 or later) and read the Agentic Browsing category. It shows a pass ratio, not a 0–100 score.</li>
+<li><strong>Run Cloudflare's scanner.</strong> Paste your URL into isitagentready.com. It scores the technical files (robots.txt, sitemap, Markdown, MCP) and suggests fixes. Hand that part to your developer.</li>
+<li><strong>Open the accessibility tree.</strong> In DevTools, open Elements → Accessibility. Click each button and field on your key screen: each one needs a clear name and role.</li>
+<li><strong>Try the main task with only a keyboard.</strong> If you can't get through checkout with Tab and Enter, an agent will struggle too.</li>
+<li><strong>Ask an agent to do it.</strong> Give a browsing agent your three main tasks, such as "find the price of the team plan" or "sign up". Write down where it stops. That list is your backlog, in priority order.</li>
+</ol>
+
+<h2>What to leave for later</h2>
+<p><strong>WebMCP</strong> lets a page tell agents what its buttons and forms do. It is promising but still an origin trial in Chrome 149 to 156, and Firefox and Safari have given no signal. Try it on one form if you like, but don't redesign around it yet. Fix names, labels and layout shift first: those help every agent and every person with a screen reader today.</p>
+
+<div class="cta">
+<p><strong>Check your page free.</strong> Our checker runs 16 checks in your browser, including buttons without a name, fields without a label and missing focus outlines. Paste your HTML; nothing is uploaded.</p>
+<a class="btn btn-primary" href="../check.html" data-track="Agent guide to checker">Open the free checker</a> <a class="btn btn-ghost" href="mailto:support@uiuxpass.com?subject=Agent-ready%20report" data-track="Agent report interest">Want a full agent-ready report? Email us</a>
+</div>
+
+<h2>Sources</h2>
+<ul class="small sources">
+<li><a href="https://developer.chrome.com/blog/agent-ready-toolkit">Chrome for Developers, "A developer toolkit to make your website agent-ready"</a>.</li>
+<li><a href="https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring">Chrome for Developers, "Lighthouse agentic browsing scoring"</a>.</li>
+<li><a href="https://www.debugbear.com/blog/lighthouse-agentic-browsing">DebugBear, "Google Lighthouse has a new Agentic Browsing category"</a>, 10 May 2026.</li>
+<li><a href="https://blog.cloudflare.com/agent-readiness/">Cloudflare, "Introducing the Agent Readiness score"</a>, 17 April 2026.</li>
+<li><a href="https://huggingface.co/datasets/ubowang/claw-analysis-data/blob/main/analysis_report.md">ClawBench benchmark analysis report</a>, 11 April 2026.</li>
+<li><a href="https://itbrief.com.au/story/ai-agents-fail-to-ace-browsing-tasks-in-decodo-test">IT Brief, "AI agents fail to ace browsing tasks in Decodo test"</a>, August 2026.</li>
+<li><a href="https://technologychecker.io/blog/agentic-commerce-statistics-insights">TechnologyChecker, "Agentic commerce statistics 2026"</a>, scan of 2 November 2026.</li>
+<li><a href="https://groups.google.com/a/chromium.org/g/blink-dev/c/gmYffo5WOE8/m/OJxuQRP3AAAJ">blink-dev, "Intent to Experiment: WebMCP"</a>, 15 May 2026.</li>
+</ul>
+<p class="small">Chrome and Lighthouse are trademarks of Google LLC. UI/UX Pass is not affiliated with Google or Cloudflare.</p>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>
