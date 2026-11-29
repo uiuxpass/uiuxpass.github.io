@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample accessibility audit and draft ACR (WCAG 2.2 AA) · UI/UX Pass</title>
+<meta name="description" content="A full sample of the UI/UX Pass accessibility audit: 55 WCAG 2.2 criteria, fixes ranked by impact with code, and a draft ACR in Word.">
+<meta property="og:title" content="Sample accessibility audit and draft ACR (WCAG 2.2 AA) · UI/UX Pass">
+<meta property="og:description" content="A full sample of the UI/UX Pass accessibility audit: 55 WCAG 2.2 criteria, fixes ranked by impact with code, and a draft ACR in Word.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/audit/sample-report.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/audit/sample-report.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}.stat{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}.stat div{border:1px solid #DADAD6;border-radius:12px;padding:12px 16px;min-width:120px}.stat b{display:block;font-size:28px;font-variant-numeric:tabular-nums}.fix{border:1px solid #DADAD6;border-radius:12px;padding:16px 20px;margin:16px 0}.fix h3{margin:0 0 6px;font-size:18px}.fix pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-variant-numeric:tabular-nums}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Sample report</p>
+<h1>Sample audit: a SaaS pricing page against WCAG 2.2 AA</h1>
+<p class="meta">1 screen · tested 29 November 2026 · 1440, 390 and 320 px · Chromium</p>
+<p>This is exactly what a customer receives, run on our own <a href="../samples/demo-before.html">public sample page</a> so you can open it and check every finding yourself. It is an audit and a draft, not a certificate or a claim of conformance.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Result</th><th scope="col">Criteria</th></tr></thead><tbody><tr><td>Does not support or partially supports</td><td>13</td></tr><tr><td>Supports</td><td>17</td></tr><tr><td>Not applicable</td><td>25</td></tr><tr><td><strong>Total covered</strong></td><td><strong>55</strong></td></tr></tbody></table></div>
+<p><a class="btn btn-primary" href="sample-draft-acr.docx" data-track="Audit sample ACR docx">Download the draft ACR (Word)</a> <a class="btn btn-ghost" href="sample-draft-acr.pdf" data-track="Audit sample ACR pdf">Draft ACR as PDF</a></p>
+
+<h2>Fix first</h2>
+<p>Ranked by who gets blocked: keyboard and screen reader users first, then low vision, then friction. Each fix is code your team can paste.</p>
+<div class="fix"><h3>1. Buy buttons cannot be used with a keyboard</h3><p class="small">2.1.1 Keyboard (A) · 4.1.2 Name, Role, Value (A) · 2.4.3 Focus Order (A)</p><p>Both "Get started" buttons are <code>&lt;div onclick&gt;</code>. In a keyboard walk, Tab skips them, and a screen reader announces them as plain text.</p><p><strong>Who it affects:</strong> People who use a keyboard, switch device or screen reader cannot buy a plan.</p><pre><code>&lt;!-- before --&gt;
+&lt;div class="cta" onclick="location.href='#'"&gt;Get started&lt;/div&gt;
+&lt;!-- after --&gt;
+&lt;a class="cta" href="/signup?plan=starter"&gt;Get started with Starter&lt;/a&gt;</code></pre></div><div class="fix"><h3>2. Text on the gradient is too faint</h3><p class="small">1.4.3 Contrast (Minimum) (AA)</p><p>Measured from rendered pixels: price notes 1.53:1 at 10 px, hero subtitle 2.03:1, FAQ text 2.73:1, "Click here" 2.07:1. The headline gradient ends at 2.14:1 (large text needs 3:1). Normal text needs 4.5:1.</p><p><strong>Who it affects:</strong> People with low vision, older eyes, or anyone on a phone in daylight.</p><pre><code>body { background: linear-gradient(135deg, #4338CA, #6D28D9); }  /* white text: 7.1–7.9:1 */
+.plan, .plan .inner { background: #3B0764; }   /* solid card, no white overlay */
+.hero p, .faq-q, .note { color: #FFFFFF; opacity: 1; }
+.note { font-size: 13px; }
+.hero h1 { background: none; color: #FFFFFF; }  /* drop the gradient text */</code></pre></div><div class="fix"><h3>3. The page breaks on small screens and blocks zoom</h3><p class="small">1.4.10 Reflow (AA) · 1.4.4 Resize Text (AA)</p><p>At 320 px the page is 307 px too wide (cards fixed at 420 px). The viewport meta sets maximum-scale=1 and user-scalable=no.</p><p><strong>Who it affects:</strong> People who zoom in to read, and phone users.</p><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+.plans { flex-wrap: wrap; }
+.plan  { width: 100%; max-width: 420px; flex: 1 1 280px; }</code></pre></div><div class="fix"><h3>4. Missing page basics</h3><p class="small">2.4.2 Page Titled (A) · 3.1.1 Language of Page (A) · 2.4.1 Bypass Blocks (A)</p><p>No <code>&lt;title&gt;</code>, no <code>lang</code> on <code>&lt;html&gt;</code>, no <code>&lt;main&gt;</code> landmark.</p><p><strong>Who it affects:</strong> Screen reader users hear no page name, may get the wrong pronunciation, and cannot jump to the content.</p><pre><code>&lt;html lang="en"&gt;
+&lt;title&gt;Pricing · Example app&lt;/title&gt;
+&lt;main&gt; … plans and FAQ … &lt;/main&gt;</code></pre></div><div class="fix"><h3>5. Image without a text alternative</h3><p class="small">1.1.1 Non-text Content (A)</p><p><code>team.png</code> has no alt attribute.</p><p><strong>Who it affects:</strong> Screen reader users hear the file name or nothing.</p><pre><code>&lt;img src="team.png" alt="Our five-person support team"&gt;   &lt;!-- or alt="" if decorative --&gt;</code></pre></div><div class="fix"><h3>6. Headings skip a level and a link says "Click here"</h3><p class="small">1.3.1 Info and Relationships (A) · 2.4.6 Headings and Labels (AA) · 2.4.4 Link Purpose (A)</p><p>Plan names and FAQ use h3 straight after h1. The FAQ link text is "Click here".</p><p><strong>Who it affects:</strong> Screen reader users who move by headings or list links lose the structure and the link's purpose.</p><pre><code>&lt;h2&gt;Starter&lt;/h2&gt;  &lt;h2&gt;Pro&lt;/h2&gt;  &lt;h2&gt;FAQ&lt;/h2&gt;
+&lt;p&gt;Can I cancel? &lt;a href="/help/cancel"&gt;Read how to cancel your plan&lt;/a&gt;&lt;/p&gt;</code></pre></div>
+
+<h2>Where the automated checker was wrong</h2>
+<p>Our automated contrast test reported 1.4.3 as passing, because it cannot read text drawn over a gradient. We sampled the rendered pixels behind each text element instead and found four failures. Every report includes this human-style pass; we tell you when a tool and a measurement disagree.</p>
+
+<h2>What still needs a person</h2>
+<ul>
+<li><strong>Screen reader check (10 minutes):</strong> turn on VoiceOver (Mac: Cmd+F5) or NVDA (Windows), move through the page with the arrow keys and Tab, and confirm each button is announced as a button with a clear name.</li>
+<li><strong>Other pages and states:</strong> this sample covers one screen. Sign-up, checkout, error states and logged-in screens need their own review.</li>
+</ul>
+
+<h2>All 55 criteria</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">SC</th><th scope="col">Level</th><th scope="col">Criterion</th><th scope="col">Result</th><th scope="col">Remarks</th></tr></thead>
+<tbody><tr><td>1.1.1</td><td>A</td><td>Non-text Content</td><td>Does Not Support</td><td>The team photo (team.png) has no text alternative.</td></tr><tr><td>1.3.1</td><td>A</td><td>Info and Relationships</td><td>Partially Supports</td><td>Heading levels skip from h1 to h3 for plan names and FAQ. No form or table issues found.</td></tr><tr><td>1.4.3</td><td>AA</td><td>Contrast (Minimum)</td><td>Partially Supports</td><td>Measured by pixel sampling: price notes 1.53:1 (10 px), hero subtitle 2.03:1, FAQ text 2.73:1, &quot;Click here&quot; link 2.07:1; gradient headline end color 2.14:1 (large text needs 3:1). Plan headings (3.06:1, large bold) and buttons (5.7:1) pass. The automated checker missed text on the gradient.</td></tr><tr><td>1.4.4</td><td>AA</td><td>Resize Text</td><td>Does Not Support</td><td>The viewport meta disables pinch zoom (maximum-scale=1, user-scalable=no).</td></tr><tr><td>1.4.10</td><td>AA</td><td>Reflow</td><td>Does Not Support</td><td>At 320 px the page is 307 px too wide: plan cards have a fixed 420 px width.</td></tr><tr><td>2.1.1</td><td>A</td><td>Keyboard</td><td>Does Not Support</td><td>Both &quot;Get started&quot; buttons are div elements with onclick. Keyboard walk: Tab skips them, so plans cannot be bought with a keyboard.</td></tr><tr><td>2.4.1</td><td>A</td><td>Bypass Blocks</td><td>Does Not Support</td><td>No main landmark and no skip link.</td></tr><tr><td>2.4.2</td><td>A</td><td>Page Titled</td><td>Does Not Support</td><td>The page has no title element.</td></tr><tr><td>2.4.3</td><td>A</td><td>Focus Order</td><td>Partially Supports</td><td>Manual review: Focus order follows reading order for focusable items, but the two &quot;Get started&quot; buttons are skipped (see 2.1.1).</td></tr><tr><td>2.4.4</td><td>A</td><td>Link Purpose (In Context)</td><td>Does Not Support</td><td>Link text &quot;Click here&quot; does not say where it goes.</td></tr><tr><td>2.4.6</td><td>AA</td><td>Headings and Labels</td><td>Partially Supports</td><td>Headings describe their topics, but levels skip (h1 to h3).</td></tr><tr><td>3.1.1</td><td>A</td><td>Language of Page</td><td>Does Not Support</td><td>The html element has no lang attribute.</td></tr><tr><td>4.1.2</td><td>A</td><td>Name, Role, Value</td><td>Partially Supports</td><td>&quot;Get started&quot; controls expose no button role and cannot be focused. Other controls have names.</td></tr><tr><td>1.3.2</td><td>A</td><td>Meaningful Sequence</td><td>Supports</td><td>Manual review: DOM order matches visual order: headline, plans left to right, FAQ.</td></tr><tr><td>1.3.3</td><td>A</td><td>Sensory Characteristics</td><td>Supports</td><td>Manual review: No instructions rely on shape, size, position or sound.</td></tr><tr><td>1.3.4</td><td>AA</td><td>Orientation</td><td>Supports</td><td>Manual review: No orientation lock in CSS or meta.</td></tr><tr><td>1.4.1</td><td>A</td><td>Use of Color</td><td>Supports</td><td>Manual review: The only link in text is underlined; no meaning conveyed by color alone found.</td></tr><tr><td>1.4.5</td><td>AA</td><td>Images of Text</td><td>Supports</td><td>Manual review: No images of text (the only image is a photo).</td></tr><tr><td>1.4.11</td><td>AA</td><td>Non-text Contrast</td><td>Supports</td><td>Manual review: No form fields; the button shape (white on purple) is 5.7:1 against the card.</td></tr><tr><td>1.4.12</td><td>AA</td><td>Text Spacing</td><td>Supports</td><td>Automated test passed: No text cut off with increased text spacing.</td></tr><tr><td>2.1.2</td><td>A</td><td>No Keyboard Trap</td><td>Supports</td><td>Manual review: Keyboard walk: focus moves through all focusable items and back to the start without trapping.</td></tr><tr><td>2.2.2</td><td>A</td><td>Pause, Stop, Hide</td><td>Supports</td><td>Manual review: Only a 0.6 s hover transition; nothing moves for more than 5 s.</td></tr><tr><td>2.3.1</td><td>A</td><td>Three Flashes or Below Threshold</td><td>Supports</td><td>Manual review: Nothing flashes.</td></tr><tr><td>2.4.7</td><td>AA</td><td>Focus Visible</td><td>Supports</td><td>Automated test passed: Keyboard focus is visible on every stop.</td></tr><tr><td>2.4.11</td><td>AA</td><td>Focus Not Obscured (Minimum)</td><td>Supports</td><td>Manual review: No sticky or fixed elements on the evaluated page cover focused items.</td></tr><tr><td>2.5.2</td><td>A</td><td>Pointer Cancellation</td><td>Supports</td><td>Manual review: Actions fire on click (pointer up).</td></tr><tr><td>2.5.3</td><td>A</td><td>Label in Name</td><td>Supports</td><td>Automated test passed: Accessible name contains the visible label.</td></tr><tr><td>2.5.8</td><td>AA</td><td>Target Size (Minimum)</td><td>Supports</td><td>Automated test passed: Targets ≥24×24 px or spaced (inline text links exempt).</td></tr><tr><td>3.1.2</td><td>AA</td><td>Language of Parts</td><td>Supports</td><td>Manual review: All text is in English.</td></tr><tr><td>3.2.1</td><td>A</td><td>On Focus</td><td>Supports</td><td>Manual review: Focusing items does not change context.</td></tr><tr><td>1.2.1</td><td>A</td><td>Audio-only and Video-only (Prerecorded)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.2.2</td><td>A</td><td>Captions (Prerecorded)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.2.3</td><td>A</td><td>Audio Description or Media Alternative (Prerecorded)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.2.4</td><td>AA</td><td>Captions (Live)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.2.5</td><td>AA</td><td>Audio Description (Prerecorded)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.3.5</td><td>AA</td><td>Identify Input Purpose</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>1.4.2</td><td>A</td><td>Audio Control</td><td>Not Applicable</td><td>Manual review: No audio.</td></tr><tr><td>1.4.13</td><td>AA</td><td>Content on Hover or Focus</td><td>Not Applicable</td><td>Manual review: No tooltips or popovers; hover only scales the card.</td></tr><tr><td>2.1.4</td><td>A</td><td>Character Key Shortcuts</td><td>Not Applicable</td><td>Manual review: No single-key shortcuts (no key event handlers).</td></tr><tr><td>2.2.1</td><td>A</td><td>Timing Adjustable</td><td>Not Applicable</td><td>Manual review: No time limits.</td></tr><tr><td>2.4.5</td><td>AA</td><td>Multiple Ways</td><td>Not Applicable</td><td>Manual review: Single page evaluated; this criterion applies to a set of pages.</td></tr><tr><td>2.5.1</td><td>A</td><td>Pointer Gestures</td><td>Not Applicable</td><td>Manual review: No multi-point or path-based gestures.</td></tr><tr><td>2.5.4</td><td>A</td><td>Motion Actuation</td><td>Not Applicable</td><td>Manual review: No motion-actuated functions.</td></tr><tr><td>2.5.7</td><td>AA</td><td>Dragging Movements</td><td>Not Applicable</td><td>Manual review: No dragging.</td></tr><tr><td>3.2.2</td><td>A</td><td>On Input</td><td>Not Applicable</td><td>Manual review: No form inputs.</td></tr><tr><td>3.2.3</td><td>AA</td><td>Consistent Navigation</td><td>Not Applicable</td><td>Manual review: Single page evaluated.</td></tr><tr><td>3.2.4</td><td>AA</td><td>Consistent Identification</td><td>Not Applicable</td><td>Manual review: Single page evaluated.</td></tr><tr><td>3.2.6</td><td>A</td><td>Consistent Help</td><td>Not Applicable</td><td>Manual review: Single page evaluated; no help mechanism present.</td></tr><tr><td>3.3.1</td><td>A</td><td>Error Identification</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>3.3.2</td><td>A</td><td>Labels or Instructions</td><td>Not Applicable</td><td>Manual review: No form fields.</td></tr><tr><td>3.3.3</td><td>AA</td><td>Error Suggestion</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>3.3.4</td><td>AA</td><td>Error Prevention (Legal, Financial, Data)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>3.3.7</td><td>A</td><td>Redundant Entry</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>3.3.8</td><td>AA</td><td>Accessible Authentication (Minimum)</td><td>Not Applicable</td><td>No content of this type on the evaluated screen.</td></tr><tr><td>4.1.3</td><td>AA</td><td>Status Messages</td><td>Not Applicable</td><td>Manual review: No status messages.</td></tr></tbody></table></div>
+
+<h2>Method</h2>
+<ul>
+<li>Automated browser tests mapped to all 55 WCAG 2.2 A and AA criteria, at 1440, 390 and 320 px.</li>
+<li>Contrast measured from rendered pixels, not only from CSS values.</li>
+<li>Keyboard-only walk (Tab, Shift+Tab, Enter) and accessibility tree inspection.</li>
+<li>Not covered: screen reader testing, other pages, native apps, PDFs.</li>
+</ul>
+
+<div class="cta">
+<p><strong>Want this for your product?</strong> Up to 5 screens, audit plus draft ACR, delivered in 72 hours, for $99.</p>
+<a class="btn btn-primary" href="./" data-track="Audit sample to page">See the audit service</a>
+</div>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>

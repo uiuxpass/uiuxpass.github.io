@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture logged-in screens for your accessibility audit · UI/UX Pass</title>
+<meta name="description" content="Save logged-in screens as files for your UI/UX Pass accessibility audit. Passwords and hidden fields are removed; we never log in to your product.">
+<meta property="og:title" content="Capture logged-in screens for your accessibility audit · UI/UX Pass">
+<meta property="og:description" content="Save logged-in screens as files for your UI/UX Pass accessibility audit. Passwords and hidden fields are removed; we never log in to your product.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/audit/capture.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/audit/capture.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Accessibility audit · Capture tool</p>
+<h1>Capture logged-in screens without sharing a password</h1>
+<p class="meta">Takes about a minute per screen</p>
+<p>For screens behind a login, you save each page as a file and email it to us. We audit the file. We never log in to your product.</p>
+
+<h2>1. Add the button to your bookmarks bar</h2>
+<p>Drag this button to your bookmarks bar. (Show the bar with Ctrl+Shift+B on Windows or Cmd+Shift+B on Mac.)</p>
+<p><a class="btn btn-primary" href="javascript:(()=&gt;{const d=document.documentElement.cloneNode(true);d.querySelectorAll(&#x27;script,noscript,iframe&#x27;).forEach(e=&gt;e.remove());d.querySelectorAll(&#x27;input,textarea,select&#x27;).forEach(e=&gt;{if(/password|hidden/i.test(e.type||&#x27;&#x27;)||e.autocomplete&amp;&amp;/cc-|password/i.test(e.autocomplete)){e.removeAttribute(&#x27;value&#x27;);e.textContent=&#x27;&#x27;}});let css=&#x27;&#x27;;for(const s of document.styleSheets){try{for(const r of s.cssRules)css+=r.cssText+&#x27;\n&#x27;}catch(x){}}const h=d.querySelector(&#x27;head&#x27;)||d;const b=document.createElement(&#x27;base&#x27;);b.href=location.href;h.prepend(b);const st=document.createElement(&#x27;style&#x27;);st.setAttribute(&#x27;data-uiuxpass&#x27;,&#x27;inlined&#x27;);st.textContent=css;h.appendChild(st);const m=document.createElement(&#x27;meta&#x27;);m.name=&#x27;uiuxpass-capture&#x27;;m.content=JSON.stringify({url:location.href,width:innerWidth,time:new Date().toISOString()});h.appendChild(m);const html=&#x27;&lt;!DOCTYPE html&gt;\n&#x27;+d.outerHTML;const a=document.createElement(&#x27;a&#x27;);a.href=URL.createObjectURL(new Blob([html],{type:&#x27;text/html&#x27;}));a.download=&#x27;uiuxpass-&#x27;+(document.title||&#x27;screen&#x27;).replace(/[^a-z0-9]+/gi,&#x27;-&#x27;).toLowerCase().slice(0,50)+&#x27;.html&#x27;;document.body.appendChild(a);a.click();a.remove();})();" data-track="Audit capture bookmarklet">Capture for UI/UX Pass</a></p>
+
+<h2>2. Capture each screen</h2>
+<ol>
+<li>Log in with a <strong>test account with fake data</strong>.</li>
+<li>Open the screen, in the state you want checked (for example with a dialog open).</li>
+<li>Click "Capture for UI/UX Pass" in your bookmarks bar. A file named <code>uiuxpass-….html</code> downloads.</li>
+<li>Repeat for each screen, then attach the files in a reply to your Gumroad receipt email (or write to <a href="mailto:support@uiuxpass.com?subject=Audit%20screens">support@uiuxpass.com</a> with your order email).</li>
+</ol>
+
+<h2>What the file contains</h2>
+<ul>
+<li>The page structure and styles as your browser shows them, plus the page address and window width.</li>
+<li><strong>Removed:</strong> scripts, embedded frames, password fields, hidden fields and card-number fields.</li>
+<li>Nothing is sent anywhere: the file stays on your computer until you email it. Visible text stays in the file, so use test data.</li>
+</ul>
+<p class="small">The button runs a short script in your own browser tab only when you click it. You can read the full script by opening the button link.</p>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>
