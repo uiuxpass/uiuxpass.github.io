@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPAT for a small SaaS: what buyers want and how to get one · UI/UX Pass</title>
+<meta name="description" content="A school, agency or enterprise asked for your VPAT. What a VPAT and an ACR are, which edition to use, what changed in 2026, five steps to write an honest one, and what it costs.">
+<meta property="og:title" content="VPAT for a small SaaS: what buyers want and how to get one · UI/UX Pass">
+<meta property="og:description" content="A school, agency or enterprise asked for your VPAT. What a VPAT and an ACR are, which edition to use, what changed in 2026, five steps to write an honest one, and what it costs.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/guides/vpat-for-small-saas.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/guides/vpat-for-small-saas.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>
+.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}
+.article ol.flow{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:f}
+.article .flow li{counter-increment:f;border:1px solid rgba(17,18,20,.14);border-radius:10px;padding:12px;margin:0;font-size:.92rem;line-height:1.4;background:#fff}
+.flow li::before{content:counter(f);display:block;font-family:"Geist Mono",monospace;font-size:.8rem;color:#087A54;margin-bottom:4px}
+.flow b{display:block;margin-bottom:2px}
+@media (max-width:720px){.article ol.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/" aria-current="page">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Guide · Accessibility</p>
+<h1>VPAT for a small SaaS: what buyers want and how to get one</h1>
+<p class="meta">6 min read · Updated 29 November 2026</p>
+<p>A university, a school district or a large company is ready to buy, and their procurement form asks for your VPAT. You have no accessibility team and no budget for a $3,000 audit. This guide explains what they are asking for, which version to use, and how to produce an honest report in days, not months.</p>
+
+<h2>VPAT or ACR: the two words in one line</h2>
+<p>The <strong>VPAT</strong> is a free, blank template published by the Information Technology Industry Council (ITI). Once you fill it in for your product, it becomes an <strong>Accessibility Conformance Report (ACR)</strong>. Buyers say "VPAT" but they want the filled-in ACR.</p>
+
+<h2>Why the request is arriving now</h2>
+<ul>
+<li><strong>Public universities and agencies are checking vendors.</strong> Many started formal accessibility reviews of IT purchases in 2026, and some asked every vendor for an updated VPAT by April 2026.</li>
+<li><strong>The US deadline moved, the rule did not.</strong> On 20 April 2026 the Department of Justice gave state and local governments one more year: large entities must meet WCAG 2.1 AA by 26 April 2027, smaller ones by 26 April 2028. The standard stays WCAG 2.1 AA, and vendors are still in scope.</li>
+<li><strong>Europe is moving to WCAG 2.2.</strong> EN 301 549 version 4.1.1 (2 September 2026) switches its web requirements from WCAG 2.1 to 2.2 AA. It becomes the official reference once the EU cites it, expected around 16 December 2026.</li>
+</ul>
+<p>What this means for you: test against <strong>WCAG 2.2 AA</strong>. It contains every WCAG 2.1 AA criterion, so one test answers US and EU buyers.</p>
+
+<h2>Which edition to download</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Your buyer</th><th scope="col">Edition</th></tr></thead>
+<tbody>
+<tr><td>Most companies, colleges and schools</td><td>WCAG edition</td></tr>
+<tr><td>US federal agency</td><td>Section 508 edition</td></tr>
+<tr><td>EU public sector</td><td>EU edition (EN 301 549)</td></tr>
+<tr><td>Several of the above, or not sure</td><td>International (INT) edition</td></tr>
+</tbody></table></div>
+<p>The current template is VPAT 2.5Rev, released in April 2025. The US government's Section 508 site says any 2.x version is acceptable, but a current version tells the buyer your report is current too.</p>
+
+<h2>Five steps to an honest ACR</h2>
+<ol class="flow" aria-label="Five steps from buyer request to signed ACR">
+<li><b>Pick screens</b>The 3–5 screens a buyer's users touch most: sign-in, main dashboard, a key form.</li>
+<li><b>Test</b>Run automated checks, then use only a keyboard and read the accessibility tree.</li>
+<li><b>Score each criterion</b>Supports, Partially Supports, Does Not Support or Not Applicable.</li>
+<li><b>Write remarks</b>For every gap: what fails, where, and when you plan to fix it.</li>
+<li><b>Date and sign</b>Name the product version and test date. Update after each major release.</li>
+</ol>
+<p>Automated tools find only part of the problems. The keyboard walk and the remarks are what make the report believable.</p>
+
+<h2>Five things buyers spot in a weak report</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Red flag</th><th scope="col">What the buyer thinks</th><th scope="col">Do this instead</th></tr></thead>
+<tbody>
+<tr><td>"Supports" on every line</td><td>Nobody tested it</td><td>Report real gaps with a fix date; honesty scores better than perfection</td></tr>
+<tr><td>Report date older than two years</td><td>It describes an old product</td><td>Re-test and re-date at least once a year</td></tr>
+<tr><td>WCAG 2.0 only</td><td>Missing the mobile and low-vision criteria added since 2018</td><td>Cover WCAG 2.2 A and AA (55 criteria)</td></tr>
+<tr><td>Empty remarks column</td><td>Claims without evidence</td><td>One line per criterion: what was checked and where</td></tr>
+<tr><td>Only one screen tested</td><td>The rest of the product is unknown</td><td>Say exactly which screens and flows were in scope</td></tr>
+</tbody></table></div>
+
+<h2>What it costs</h2>
+<div class="table-wrap"><table style="font-variant-numeric:tabular-nums">
+<thead><tr><th scope="col">Option</th><th scope="col">Price</th><th scope="col">Good for</th></tr></thead>
+<tbody>
+<tr><td>Do it yourself with the free template</td><td>$0, plus several days of someone who knows WCAG</td><td>Teams with an accessibility-savvy developer</td></tr>
+<tr><td>UI/UX Pass audit + draft ACR</td><td>$99 for up to 5 screens ($49 for the first 10 orders)</td><td>Small teams that need a credible first report this week</td></tr>
+<tr><td>Full third-party audit</td><td>Usually $1,250–2,750, plus $350 or more for the ACR</td><td>Buyers who require an independent auditor's signature</td></tr>
+</tbody></table></div>
+
+<div class="cta">
+<p><strong>Need a report for a buyer this week?</strong> We audit up to 5 screens against all 55 WCAG 2.2 A and AA criteria, rank the fixes with code, and fill in a draft ACR in the VPAT 2.5 format for you to review and sign. Delivered in 72 hours.</p>
+<a class="btn btn-primary" href="../audit/" data-track="VPAT guide to audit">Get an audit and draft ACR ($99)</a> <a class="btn btn-ghost" href="../audit/sample-report.html" data-track="VPAT guide to sample">See a sample report</a>
+</div>
+
+<p class="small">This guide is general information, not legal advice. An ACR is your company's own statement; whoever signs it should review every line.</p>
+
+<h2>Sources</h2>
+<ul class="small sources">
+<li><a href="https://www.section508.gov/sell/how-to-create-acr-with-vpat/">Section508.gov (GSA), "How to create an ACR with a VPAT"</a>, reviewed June 2026.</li>
+<li><a href="https://www.levelaccess.com/blog/vpats-and-acrs-what-you-need-to-know/">Level Access, "VPATs and ACRs: what you need to know"</a> (VPAT 2.5Rev, EN 301 549 v4.1.1).</li>
+<li><a href="https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm">Federal Register, DOJ interim final rule extending Title II compliance dates</a>, 20 April 2026.</li>
+<li><a href="https://blog.usablenet.com/ada-title-ii-compliance-2026-public-agencies">UsableNet, "ADA Title II compliance extended to 2027"</a>, April 2026.</li>
+<li><a href="https://www.ttu.edu/accessibility/digital-accessibility/vendors/guide-for-vendors.php">Texas Tech University, "Guide for vendors"</a>.</li>
+<li><a href="https://www.uvm.edu/accessibility-services/news/accessibility-review-now-required-it-purchases-uvm">University of Vermont, "Accessibility review now required for IT purchases"</a>, 2026.</li>
+<li><a href="https://accessible.org/pricing/">Accessible.org, "Accessibility services pricing"</a>, updated 29 October 2026.</li>
+</ul>
+<p class="small">VPAT is a registered trademark of the Information Technology Industry Council (ITI). UI/UX Pass is not affiliated with ITI or any provider named here.</p>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>
