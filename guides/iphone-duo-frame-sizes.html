@@ -97,5 +97,6 @@
 
 <script src="../assets/store.js"></script>
 <script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
 </body>
 </html>
