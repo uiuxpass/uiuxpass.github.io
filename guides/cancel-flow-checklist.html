@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cancel flow checklist 2026: what US state laws require on screen · UI/UX Pass</title>
+<meta name="description" content="No federal click-to-cancel rule exists, but California, Colorado, New York and others set design rules for cancel flows. What each asks for on screen, ten common failures and a 10-minute test.">
+<meta property="og:title" content="Cancel flow checklist 2026: what US state laws require on screen · UI/UX Pass">
+<meta property="og:description" content="No federal click-to-cancel rule exists, but California, Colorado, New York and others set design rules for cancel flows. What each asks for on screen, ten common failures and a 10-minute test.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/guides/cancel-flow-checklist.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/guides/cancel-flow-checklist.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/" aria-current="page">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Guide · Subscriptions</p>
+<h1>Cancel flow checklist 2026: what US state laws require on screen</h1>
+<p class="meta">8 min read · Updated 29 November 2026</p>
+<p>There is no federal click-to-cancel rule. The FTC's rule was struck down in July 2025 and never took effect. But state laws in California, Colorado, New York and more now spell out what a cancel flow must look like, and most of those rules are design rules: how many steps, where the button sits, what a save offer may hide. This guide turns them into checks you can run on your own screens.</p>
+<p class="small"><strong>Not legal advice.</strong> We design and test interfaces; we are not lawyers. Laws change and apply differently by business. Check with counsel before you rely on any of this.</p>
+
+<h2>What each state asks for</h2>
+<div class="table-wrap"><table style="font-variant-numeric:tabular-nums">
+<thead><tr><th scope="col">Where</th><th scope="col">In effect</th><th scope="col">What it means for the screen</th></tr></thead>
+<tbody>
+<tr><td>Louisiana</td><td>Expected 1 Jan 2027</td><td>Keep consent records for at least a year; send notice at least 3 days before certain renewals or trial conversions.</td></tr>
+<tr><td>New York City</td><td>1 Oct 2026</td><td>Cancel through the same channel people joined, with an online option even for in-person sign-ups. Penalties of $525, $1,050 and $3,500 per violation.</td></tr>
+<tr><td>Virginia</td><td>1 Jul 2026</td><td>Cancelling must be at least as easy as signing up.</td></tr>
+<tr><td>Colorado</td><td>16 Feb 2026</td><td>A one-step online cancel link. A retention offer is allowed only if the cancel link stays visible the whole time.</td></tr>
+<tr><td>California</td><td>Contracts from 1 Jul 2025</td><td>Signed up online, cancel online, with no steps that obstruct or delay. If you show a save offer, a prominent cancel button must show at the same time.</td></tr>
+<tr><td>Minnesota</td><td>1 Jan 2025</td><td>Annual reminders for every subscription; no save offer during cancellation unless the person first agrees to hear it.</td></tr>
+<tr><td>New York State</td><td>In force</td><td>Cancellation through every channel people could use to sign up; renewal reminders 15 to 45 days before the deadline for annual plans.</td></tr>
+</tbody></table></div>
+<p>The shared rule underneath all of them: <strong>the way out must be as easy as the way in.</strong> A flow built to California's standard comes close to most of the others.</p>
+
+<h2>Ten screen problems that break these rules</h2>
+<ol>
+<li><strong>Cancel by phone or chat only</strong> when people signed up online.</li>
+<li><strong>Cancel buried</strong> three menus deep in settings, with no link from billing.</li>
+<li><strong>More steps out than in.</strong> Sign-up took 3 clicks; cancel takes 7.</li>
+<li><strong>A save offer with no cancel button beside it.</strong> California and Colorado both forbid this.</li>
+<li><strong>A "false finish":</strong> a screen that looks like the end, while one more step is needed and billing goes on.</li>
+<li><strong>A weak cancel button</strong>: grey text link next to a big coloured "Keep my plan", low contrast, or under 24 px tall.</li>
+<li><strong>A required survey</strong> before cancellation goes through.</li>
+<li><strong>Guilt copy</strong> such as "No, I don't care about my data".</li>
+<li><strong>No confirmation</strong> on screen or by email that the plan is cancelled, and when access ends.</li>
+<li><strong>Renewal terms hidden at sign-up</strong>: price after the trial, renewal date and how to cancel, missing next to the buy button.</li>
+</ol>
+
+<h2>A 10-minute test</h2>
+<ol>
+<li>Create a test account. Count the clicks from landing page to paid plan.</li>
+<li>Count the clicks from logged in to "cancelled". The second number should not be bigger.</li>
+<li>Screenshot every step of the cancel flow. On any screen with an offer, is a clear cancel button visible without scrolling?</li>
+<li>Compare the two buttons: is "Cancel" readable (contrast at least 4.5:1) and at least 24 × 24 px, like "Keep"?</li>
+<li>Finish the cancel. Do you see a confirmation with the end date, and get an email?</li>
+<li>Go back to the sign-up page: are price, renewal and how to cancel stated next to the buy button?</li>
+</ol>
+
+<div class="cta">
+<p><strong>Check the cancel screens free.</strong> Our checker runs 16 checks in your browser, including low-contrast text, tiny tap targets and unlabeled buttons. Paste the HTML of each step; nothing is uploaded.</p>
+<a class="btn btn-primary" href="../check.html" data-track="Cancel guide to checker">Open the free checker</a> <a class="btn btn-ghost" href="mailto:support@uiuxpass.com?subject=Cancel%20flow%20review" data-track="Cancel review interest">Want a screen-by-screen review? Email us</a>
+</div>
+
+<h2>Sources</h2>
+<ul class="small sources">
+<li><a href="https://www.churn.io/blog/subscription-cancellation-law">Churn, "Subscription cancellation law in 2026"</a> (federal rule struck down July 2025).</li>
+<li><a href="https://www.chargebee.com/resources/guides/click-to-cancel-compliance-hub/">Chargebee, "The Click-to-Cancel Compliance Hub"</a> (New York City, Louisiana, California save offers).</li>
+<li><a href="https://blog.promise.legal/startup-central/subscription-billing-compliance-rosca-ftc-click-to-cancel-dtc/">Promise Legal, "Subscription billing compliance"</a> (Colorado SB 25-145).</li>
+<li><a href="https://churnfree.com/blog/ftc-click-to-cancel-rule/">Churnfree, "FTC click-to-cancel rule: where it stands in 2026"</a> (Virginia, Minnesota, New York City penalties).</li>
+<li><a href="https://www.subjolt.com/guides/subscription-cancellation-law/">Subjolt, "Subscription cancellation law"</a> (California § 17602, New York § 527-a).</li>
+<li><a href="https://stopmybill.com/state-laws/">StopMyBill, "Subscription cancellation laws by state (2026)"</a> (New York renewal reminders).</li>
+<li><a href="https://www.chargebee.com/blog/subscription-cancellation-dark-patterns-5-steps-to-help-audit-your-cancel-flow/">Chargebee, "Subscription cancellation dark patterns"</a> (false finish).</li>
+</ul>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>

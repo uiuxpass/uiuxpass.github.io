@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI disclosure UI under the EU AI Act: where the label goes · UI/UX Pass</title>
+<meta name="description" content="Since 2 August 2026, chatbots serving people in the EU must say they are AI. The four duties in Article 50, where the label goes in chat, voice and agent screens, and a checklist.">
+<meta property="og:title" content="AI disclosure UI under the EU AI Act: where the label goes · UI/UX Pass">
+<meta property="og:description" content="Since 2 August 2026, chatbots serving people in the EU must say they are AI. The four duties in Article 50, where the label goes in chat, voice and agent screens, and a checklist.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/guides/ai-disclosure-eu-ai-act.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/guides/ai-disclosure-eu-ai-act.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/" aria-current="page">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Guide · AI interfaces</p>
+<h1>AI disclosure UI under the EU AI Act: where the label goes</h1>
+<p class="meta">7 min read · Updated 29 November 2026</p>
+<p>Since 2 August 2026, Article 50 of the EU AI Act applies. A chatbot serving people in the EU must tell them they are talking to an AI, and some AI-made content must be marked or labelled. Fines can reach €15 million or 3% of worldwide turnover. The law says what must be disclosed, not what it should look like. That part is a design job.</p>
+<p class="small"><strong>Not legal advice.</strong> We design and test interfaces; we are not lawyers. Check with counsel for your own product.</p>
+
+<h2>The four duties in Article 50</h2>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Paragraph</th><th scope="col">Who</th><th scope="col">What</th></tr></thead>
+<tbody>
+<tr><td>50(1)</td><td>Provider</td><td>Tell people they are interacting with AI, from the first interaction. Chatbots, voice assistants, AI agents.</td></tr>
+<tr><td>50(2)</td><td>Provider</td><td>Mark AI-generated text, images, audio and video with machine-readable marks.</td></tr>
+<tr><td>50(3)</td><td>Deployer</td><td>Tell people when emotion recognition or biometric categorisation is used on them.</td></tr>
+<tr><td>50(4)</td><td>Deployer</td><td>Label deepfakes, and AI-written text published to inform the public, unless a person reviewed it under editorial responsibility.</td></tr>
+</tbody></table></div>
+<p>The gap for designers: the Commission's code of practice covers marking and labelling, 50(2) and 50(4). It does not cover 50(1). So for the duty most companies have, a chatbot saying it is a chatbot, there is no official pattern to copy.</p>
+
+<h2>Where the label goes</h2>
+<ul>
+<li><strong>Chat:</strong> say it in the opening of the conversation, in the first message or a line above the input, before the person types. A small sparkle icon alone is unlikely to be enough where someone could think they are talking to a person.</li>
+<li><strong>Voice and phone agents:</strong> say it out loud in the first sentence, not only in the app.</li>
+<li><strong>AI agents that act for people:</strong> name the agent as AI on every screen where it speaks or acts, such as approvals and activity logs.</li>
+<li><strong>AI-made content in your product:</strong> a short label next to the content ("Drafted by AI"), with a way to learn more. IBM Carbon and SAP Fiori publish AI label patterns you can study.</li>
+<li><strong>Not enough on its own:</strong> a line in the terms of service or privacy policy, or a machine-readable flag nobody sees.</li>
+</ul>
+
+<h2>Checklist for any AI feature</h2>
+<ol>
+<li>Is the AI disclosed before or at the first message, in words, on screen?</li>
+<li>Can someone using a screen reader hear it? Give the label real text, not only an icon.</li>
+<li>Does the label meet contrast (at least 4.5:1) and stay visible on mobile?</li>
+<li>Do AI-written outputs carry a label where they appear, including in exports and emails?</li>
+<li>If you bought the chatbot from a vendor, did you check it still discloses after your configuration?</li>
+<li>Is there a clear way to reach a human, if you offer one?</li>
+</ol>
+<p>Small companies are not exempt, and a chatbot you licensed from someone else still needs the disclosure. Systems on the market before 2 August 2026 have until 2 December 2026 only for the machine-readable marking; the on-screen disclosure applies now.</p>
+
+<div class="cta">
+<p><strong>Designing an AI agent?</strong> Our Agent UI Kit has six screens for the moments people need to trust an agent: approval, live run, sources, undo, errors and activity. Every state is checked 66/66, light and dark. Or test any screen with the free checker.</p>
+<a class="btn btn-primary" href="https://uiuxpass.gumroad.com/l/uiuxpass-agent-kit" data-track="Disclosure guide to Agent kit">See the Agent UI Kit ($49)</a> <a class="btn btn-ghost" href="../check.html" data-track="Disclosure guide to checker">Open the free checker</a>
+</div>
+
+<h2>Sources</h2>
+<ul class="small sources">
+<li><a href="https://www.cooley.com/news/insight/2026/2026-08-03-eu-ai-act-transparency-obligations-take-effect-2-august-2026">Cooley, "EU AI Act: transparency obligations take effect 2 August 2026"</a> (scope, fines).</li>
+<li><a href="https://www.webvise.io/en/blog/ai-act-transparency-obligations-2026">Webvise, "AI Act transparency obligations"</a> (the four duties, transition to 2 December 2026).</li>
+<li><a href="https://www.getmunin.com/en/journal/ai-act-article-50-chatbot-disclosure/">Munin, "EU AI Act Article 50: chatbot disclosure"</a> (code of practice does not cover 50(1)).</li>
+<li><a href="https://www.regulation-ai.eu/en/transparency-obligations/">Regulation-AI.eu, "Transparency obligations (Art. 50)"</a> (disclosure at the opening; implicit cues).</li>
+<li><a href="https://wideweb.pro/eu-ai-act-article-50">WideWeb, "Article 50 for SMBs"</a> (terms of service alone fails).</li>
+<li><a href="https://www.praxikon.com/en/ai-act/artikel/50">Praxikon, "Article 50 AI Act"</a> (no exemption for small organisations; bought-in chatbots).</li>
+<li><a href="https://smashingmagazine.com/2026/08/eu-guidelines-ai-labelling/">Smashing Magazine, "New EU guidelines for AI labelling"</a> and <a href="https://www.sap.com/design-system/fiori-design-web/v1-148/ui-elements/local-ai-notice/usage">SAP Fiori, "AI notice"</a> (label patterns).</li>
+</ul>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>
