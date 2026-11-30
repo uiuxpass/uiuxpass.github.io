@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPAT 2.4 vs 2.5: why a new ACR can still fail a university review · UI/UX Pass</title>
+<meta name="description" content="Some universities now score the VPAT template version, not just the report date. What changed in VPAT 2.5, which reviewers reject 2.4, and a 15-minute check of your own ACR.">
+<meta property="og:title" content="VPAT 2.4 vs 2.5: why a new ACR can still fail a university review · UI/UX Pass">
+<meta property="og:description" content="Some universities now score the VPAT template version, not just the report date. What changed in VPAT 2.5, which reviewers reject 2.4, and a 15-minute check of your own ACR.">
+<meta property="og:image" content="https://uiuxpass.com/media/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="UI/UX Pass: Claude skills that measure design quality.">
+<meta property="og:url" content="https://uiuxpass.com/guides/vpat-24-vs-25.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://uiuxpass.com/guides/vpat-24-vs-25.html">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/v4.css">
+<style>
+.sources li{margin:0}.sources a{display:inline-block;padding:10px 0}
+.article ol.flow{list-style:none;padding:0;margin:24px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;counter-reset:f}
+.article .flow li{counter-increment:f;border:1px solid rgba(17,18,20,.14);border-radius:10px;padding:12px;margin:0;font-size:.92rem;line-height:1.4;background:#fff}
+.flow li::before{content:counter(f);display:block;font-family:"Geist Mono",monospace;font-size:.8rem;color:#087A54;margin-bottom:4px}
+.flow b{display:block;margin-bottom:2px}
+@media (max-width:720px){.article ol.flow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href=".././"><img src="../assets/logo-mark.svg" alt="" width="28" height="28">UI/UX Pass</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="link" href="../examples.html">Examples</a>
+      <a class="link" href="../index.html#skills">Skills</a>
+      <a class="link" href="../check.html">Free checker</a>
+      <a class="link" href="../index.html#pricing">Pricing</a>
+      <a class="link" href="../guides/" aria-current="page">Guides</a>
+      <a class="link" href="../free/">Free</a>
+      <a class="btn btn-primary" data-buy href="../index.html#pricing"><span class="only-sm">Buy</span><span class="only-lg">Get UI/UX Pass</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article"><div class="narrow">
+<p class="kicker">Guide · Accessibility</p>
+<h1>VPAT 2.4 vs 2.5: why a new ACR can still fail a university review</h1>
+<p class="meta">5 min read · Updated 30 November 2026</p>
+<p>You updated your accessibility report this year, so you expect it to pass. But some university reviewers now check which version of the VPAT template you used, and a report on an older template can lose points before anyone reads a single row.</p>
+
+<h2>The short answer</h2>
+<p>ITI released VPAT 2.5 in April 2025. The US government's Section 508 site still says any VPAT 2.x is acceptable for federal buyers. Some universities are stricter: the University of Vermont's 2026 review rubric fails any report that is not on the 2.5 template. If you sell to higher education, move to 2.5 the next time you update your report.</p>
+
+<h2>What reviewers actually score</h2>
+<p>The University of Vermont publishes its rubric with every review. Four of its pass/fail checks are about the document itself, not your product:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Check</th><th scope="col">Passes when</th></tr></thead>
+<tbody>
+<tr><td>Template</td><td>The report uses VPAT 2.5. The rubric notes that 2.4 is no longer accepted as of 2026.</td></tr>
+<tr><td>Date</td><td>The report was updated in the last 24 months.</td></tr>
+<tr><td>Version</td><td>The edition includes the Section 508 criteria (the 508 or International edition, not WCAG-only).</td></tr>
+<tr><td>Access</td><td>Reviewers can read the report without signing an NDA.</td></tr>
+</tbody></table></div>
+<p>Other universities look at similar signals. The University of Arizona tells buyers to expect a report under two years old and lists vendors who claim "full compliance" without documentation as a red flag. Kennesaw State publishes a one-page summary of each VPAT it reviews, ending in a recommendation that ranges from "no concerns" to "recommend find alternative".</p>
+
+<h2>What changed in VPAT 2.5</h2>
+<ul>
+<li><strong>WCAG 2.2 is built in.</strong> The WCAG and International editions include the WCAG 2.2 criteria, so you can report all 55 Level A and AA criteria in one table.</li>
+<li><strong>It is the current template.</strong> Reports built on 2.5 signal to a reviewer that the document, not just the date, is up to date.</li>
+<li><strong>The 508 edition still uses WCAG 2.0.</strong> If you only fill in the 508 edition, you are still reporting against the 2008 guidelines. The International edition covers 508, WCAG 2.2 and EN 301 549 together.</li>
+</ul>
+
+<h2>A 15-minute check of your own ACR</h2>
+<ol class="flow" aria-label="Five checks for your accessibility report">
+<li><b>Template</b>Page 1 says "Based on VPAT Version 2.5". If it says 2.4 or older, plan an update.</li>
+<li><b>Edition</b>International edition if you sell to universities, governments or the EU.</li>
+<li><b>Date</b>Report date within 24 months, and the product version named.</li>
+<li><b>Remarks</b>Every "Partially Supports" row says what fails and where. No row says "Supports" without a reason.</li>
+<li><b>Access</b>A public link, no NDA, and a contact address that still works.</li>
+</ol>
+<p>Moving to a new template is not a copy-and-paste job: the WCAG 2.2 criteria need real testing, and the remarks should match what the product does today.</p>
+
+<div class="cta">
+<p><strong>Need your ACR on VPAT 2.5 this week?</strong> We test up to 5 screens against all 55 WCAG 2.2 A and AA criteria, rank the fixes with code, and fill in a draft ACR on the VPAT 2.5 template for you to review and sign. Delivered in 72 hours.</p>
+<a class="btn btn-primary" href="../audit/" data-track="VPAT25 guide to audit">Get an audit and draft ACR ($99)</a> <a class="btn btn-ghost" href="vpat-for-small-saas.html" data-track="VPAT25 guide to VPAT guide">Read: VPAT for a small SaaS</a>
+</div>
+
+<p class="small">This guide is general information, not legal advice. Each university sets its own review rules; check the buyer's procurement page.</p>
+
+<h2>Sources</h2>
+<ul class="small sources">
+<li><a href="https://www.uvm.edu/d10-files/documents/2026-06/Padlet-ACR-Evaluation-June-2026-ACH.pdf">University of Vermont, FY26 VPAT and ACR Evaluation Rubric (example review, June 2026)</a>.</li>
+<li><a href="https://www.uvm.edu/accessibility-services/vpat-acr-evaluations">University of Vermont, "VPAT &amp; ACR Evaluations"</a>.</li>
+<li><a href="https://accessibility.arizona.edu/procurement/accessible-procurement-process">University of Arizona, "Accessible procurement process"</a>.</li>
+<li><a href="https://campus.kennesaw.edu/faculty-staff/academic-affairs/curriculum-instruction-assessment/digital-learning-innovations/academic-web-accessibility/advanced-accessibility-solutions/accessibility-statements-vpats.php">Kennesaw State University, "Understanding accessibility statements and VPATs"</a>.</li>
+<li><a href="https://www.section508.gov/sell/how-to-create-acr-with-vpat/">Section508.gov (GSA), "How to create an ACR with a VPAT"</a>.</li>
+<li><a href="https://www.levelaccess.com/blog/vpats-and-acrs-what-you-need-to-know/">Level Access, "VPATs and ACRs: what you need to know"</a> (VPAT 2.5Rev, April 2025).</li>
+</ul>
+<p class="small">VPAT is a registered trademark of the Information Technology Industry Council (ITI). UI/UX Pass is not affiliated with ITI or any university named here.</p>
+</div></main>
+<footer class="footer">
+  <div class="wrap">
+    <p>© 2026 UI/UX Pass · <a href="mailto:support@uiuxpass.com">support@uiuxpass.com</a><br>Not affiliated with Anthropic. Claude is a trademark of Anthropic.</p>
+    <nav aria-label="Footer">
+      <a href="../examples.html">Examples</a><a href="../guides/">Guides</a><a href="../free/">Free resources</a><a href="../changelog.html">Changelog</a><a href="../refund.html">Refunds</a><a href="../terms.html">License &amp; terms</a><a href="../privacy.html">Privacy</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../assets/store.js"></script>
+<script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
+</body>
+</html>
