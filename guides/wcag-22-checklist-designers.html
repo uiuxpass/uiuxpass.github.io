@@ -97,6 +97,7 @@
 <div class="cta">
 <p><strong>Measure it instead of eyeballing it.</strong> The free checker runs 16 browser checks, including contrast and target size, in about 30 seconds. UI/UX Pass's <code>accessibility-audit</code> skill maps a page to all 55 WCAG 2.2 A and AA criteria (pass, fail, partly checked, manual), lists the manual tests a person must do, and gives a ranked fix list with code. <code>design-file-review</code> measures contrast and target sizes on a Figma frame or screenshot.</p>
 <a class="btn btn-primary" href="../check.html">Check your page free</a> <a class="btn btn-ghost" href="../index.html#pricing">See UI/UX Pass</a>
+<p class="small">Writing the ACR yourself? The <a href="https://uiuxpass.gumroad.com/l/acr-starter-kit" data-track="WCAG22 guide to ACR kit">ACR Starter Kit ($39)</a> has a WCAG 2.2 ACR template with example wording for all 55 rows, a test checklist and a filled example. Free: <a href="https://uiuxpass.gumroad.com/l/wcag-22-new-criteria" data-track="WCAG22 guide to free 2.2 PDF">the 6 new WCAG 2.2 criteria, with 5-minute tests (PDF)</a>.</p>
 </div>
 
 </div></main>
@@ -111,5 +112,6 @@
 
 <script src="../assets/store.js"></script>
 <script src="../assets/ui.js"></script>
+<script>document.addEventListener('click', e => { const a = e.target.closest('[data-track]'); if (a && window.SP && SP.track) SP.track(a.getAttribute('data-track')); });</script>
 </body>
 </html>
