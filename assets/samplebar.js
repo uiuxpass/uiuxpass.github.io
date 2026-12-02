@@ -4,7 +4,7 @@
   var id = (location.pathname.split('/').pop() || '').replace('.html', '');
   var map = { 'usability-report': 'usability-test', 'ux-benchmark': 'ux-benchmark', 'demo-before': 'polish', 'demo-after': 'polish' };
   var ex = map[id] || id;
-  var css = '.sp-bar{position:relative;z-index:2147483000;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 16px;background:#111214;color:#fff;font:500 14px/1.3 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}' +
+  var css = '.sp-bar{position:relative;z-index:10;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:8px 16px;background:#111214;color:#fff;font:500 14px/1.3 Geist,system-ui,-apple-system,"Segoe UI",sans-serif}' +
     '.sp-bar a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}' +
     '.sp-bar .sp-sp{flex:1;min-width:8px}.sp-bar .sp-dim{color:#B9BABE;font-weight:400}' +
     '.sp-bar .sp-buy{background:#fff;color:#111214;border-radius:999px;padding:0 16px}' +
